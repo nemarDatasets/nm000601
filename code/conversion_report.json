@@ -1,0 +1,196 @@
+[
+{
+"subject": "CP24",
+"stem": "sub-CP24_task-targettime_ieeg",
+"n_channels": 60,
+"n_samples": 2716002,
+"sfreq": 1000.0,
+"dur_s": 2716.002,
+"runs_concatenated": 2,
+"run_names": [
+"R1",
+"R2"
+],
+"n_trials": 596,
+"value_absmax": 1084.910338844073,
+"value_std": 59.09170928617054,
+"roundtrip": true,
+"mne_ok": true,
+"n_values_not_exact": 162960120,
+"npy_float64_identical": true
+},
+{
+"subject": "IR57",
+"stem": "sub-IR57_task-targettime_ieeg",
+"n_channels": 108,
+"n_samples": 1368001,
+"sfreq": 1000.0,
+"dur_s": 1368.001,
+"runs_concatenated": 1,
+"run_names": [
+""
+],
+"n_trials": 278,
+"value_absmax": 1244.5073464663233,
+"value_std": 45.68729441962075,
+"roundtrip": true,
+"mne_ok": true,
+"n_values_not_exact": 147744108,
+"npy_float64_identical": true
+},
+{
+"subject": "IR66",
+"stem": "sub-IR66_task-targettime_ieeg",
+"n_channels": 84,
+"n_samples": 1346091,
+"sfreq": 1000.0,
+"dur_s": 1346.091,
+"runs_concatenated": 1,
+"run_names": [
+""
+],
+"n_trials": 281,
+"value_absmax": 837.1178840384897,
+"value_std": 28.291706758912586,
+"roundtrip": true,
+"mne_ok": true,
+"n_values_not_exact": 113071644,
+"npy_float64_identical": true
+},
+{
+"subject": "IR67",
+"stem": "sub-IR67_task-targettime_ieeg",
+"n_channels": 114,
+"n_samples": 690001,
+"sfreq": 500.0,
+"dur_s": 1380.002,
+"runs_concatenated": 1,
+"run_names": [
+""
+],
+"n_trials": 294,
+"value_absmax": 0.0013633840666147693,
+"value_std": 2.51313372960952e-05,
+"roundtrip": true,
+"mne_ok": true,
+"n_values_not_exact": 78660114,
+"npy_float64_identical": true
+},
+{
+"subject": "IR68",
+"stem": "sub-IR68_task-targettime_ieeg",
+"n_channels": 65,
+"n_samples": 1255001,
+"sfreq": 1000.0,
+"dur_s": 1255.001,
+"runs_concatenated": 1,
+"run_names": [
+""
+],
+"n_trials": 294,
+"value_absmax": 529.0205209903397,
+"value_std": 33.59927672257087,
+"roundtrip": true,
+"mne_ok": true,
+"n_values_not_exact": 81575065,
+"npy_float64_identical": true
+},
+{
+"subject": "IR74",
+"stem": "sub-IR74_task-targettime_ieeg",
+"n_channels": 73,
+"n_samples": 1539001,
+"sfreq": 1000.0,
+"dur_s": 1539.001,
+"runs_concatenated": 1,
+"run_names": [
+""
+],
+"n_trials": 274,
+"value_absmax": 872.5863152396861,
+"value_std": 40.298066819910524,
+"roundtrip": true,
+"mne_ok": true,
+"n_values_not_exact": 112347073,
+"npy_float64_identical": true
+},
+{
+"subject": "IR84",
+"stem": "sub-IR84_task-targettime_ieeg",
+"n_channels": 112,
+"n_samples": 814001,
+"sfreq": 500.0,
+"dur_s": 1628.002,
+"runs_concatenated": 1,
+"run_names": [
+""
+],
+"n_trials": 287,
+"value_absmax": 0.000774869926261233,
+"value_std": 2.1799507559198134e-05,
+"roundtrip": true,
+"mne_ok": true,
+"n_values_not_exact": 91168112,
+"npy_float64_identical": true
+},
+{
+"subject": "IR85",
+"stem": "sub-IR85_task-targettime_ieeg",
+"n_channels": 86,
+"n_samples": 1385001,
+"sfreq": 1000.0,
+"dur_s": 1385.001,
+"runs_concatenated": 1,
+"run_names": [
+""
+],
+"n_trials": 288,
+"value_absmax": 0.0009009672364585303,
+"value_std": 3.173134832959264e-05,
+"roundtrip": true,
+"mne_ok": true,
+"n_values_not_exact": 119110085,
+"npy_float64_identical": true
+},
+{
+"subject": "IR87",
+"stem": "sub-IR87_task-targettime_ieeg",
+"n_channels": 80,
+"n_samples": 4591803,
+"sfreq": 1000.0,
+"dur_s": 4591.803,
+"runs_concatenated": 3,
+"run_names": [
+"R1",
+"R2",
+"R3"
+],
+"n_trials": 890,
+"value_absmax": 0.001249002248547308,
+"value_std": 5.335299599915989e-05,
+"roundtrip": true,
+"mne_ok": true,
+"n_values_not_exact": 367344240,
+"npy_float64_identical": true
+},
+{
+"subject": "IR94",
+"stem": "sub-IR94_task-targettime_ieeg",
+"n_channels": 66,
+"n_samples": 1570002,
+"sfreq": 500.0,
+"dur_s": 3140.004,
+"runs_concatenated": 2,
+"run_names": [
+"R1",
+"R2"
+],
+"n_trials": 568,
+"value_absmax": 0.0008872414213178129,
+"value_std": 3.363938031232714e-05,
+"roundtrip": true,
+"mne_ok": true,
+"n_values_not_exact": 103620132,
+"npy_float64_identical": true
+}
+]

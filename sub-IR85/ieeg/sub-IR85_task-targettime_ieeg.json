@@ -1,0 +1,18 @@
+{
+  "TaskName": "targettime",
+  "TaskDescription": "Target time interval-timing gambling task with win/loss feedback used to study reward prediction errors (release prdm_name 'target_time'; Hoy et al. 2023).",
+  "SamplingFrequency": 1000.0,
+  "PowerLineFrequency": 60,
+  "SoftwareFilters": {
+    "AuthorsPreprocessing": {
+      "Description": "FieldTrip preprocessing by the authors (see the paper and the release cfg); bipolar re-reference"
+    }
+  },
+  "iEEGReference": "bipolar (release labels)",
+  "iEEGGround": "n/a",
+  "iEEGPlacementScheme": "stereotactic depth electrodes (Hoy et al. 2023)",
+  "SEEGChannelCount": 86,
+  "ECOGChannelCount": 0,
+  "RecordingType": "continuous",
+  "RecordingDuration": 1385.001
+}

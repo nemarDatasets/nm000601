@@ -1,0 +1,34 @@
+# Reward prediction errors in human insula and dmPFC: preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023) - PRIVATE NEMAR COPY, DERIVATIVE
+
+Private NEMAR copy of Zenodo record 10.5281/zenodo.10023443; do not publish. The record is openly released under CC-BY-4.0 ("Creative Commons Attribution 4.0 International"). This copy was deposited as a PRIVATE, never-published NEMAR dataset by decision of Bruno Aristimunha (October 2026: "push everything to nemar private"; then: preprocessed and epoched time series count). Publication, release or any change of visibility is not authorised for this copy.
+
+## Source and licence
+- Zenodo: Hoy C, Quiroga-Martinez DR et al. (authors as listed on the record), "Intracranial and behavioral data from 'Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex'" (2023),
+  doi:10.5281/zenodo.10023443. Licence stated by the record: "Creative Commons Attribution 4.0 International" (CC-BY-4.0).
+- Paper: Nature Communications 2023, doi:10.1038/s41467-023-44248-1.
+
+## THESE ARE THE AUTHORS' PREPROCESSED RECORDINGS
+Each run is the release `02_preproc` FieldTrip data of one patient: the whole task recording after the authors' preprocessing,
+bipolar re-referenced. It is continuous, except for CP24, IR87, IR94: there the authors concatenated two
+task runs (release `bhv.run_len`), so the run is discontinuous at the `run_boundary` event (`RecordingType` = discontinuous).
+
+## Contents
+- 10 patients (`sub-<SBJ>` = release patient code), 5.6525 h of recording in total, sampling rates as released
+  (data.fsample; 500 or 1000 Hz).
+- Values: float32 BrainVision = float32 cast of the release float64 values (max relative difference 5.96e-08); the exact values
+  are in `sourcedata/zenodo-10023443/<SBJ>/02_preproc/`. The release states no unit (`n/a`); value magnitudes differ between
+  patients (code/conversion_report.json lists value_absmax per patient), so do not assume one unit for all.
+- `events.tsv`: per trial `trial_onset`, `response` and `feedback` rows at the release sample indices `bhv.trl_onset`,
+  `bhv.rsp_onset`, `bhv.fb_onset` (1-based samples of the preprocessed recording; onset = (sample - 1) / fs), with the release
+  per-trial fields (trial number, block, condition (release `cond`), hit, score, RT, tolerance, feedback, sound, ITI, run, time).
+- Channels: release bipolar labels; channels.tsv `description` gives the release elec ROI / gROI / atlas label / hemisphere /
+  tissue. MNI positions of the bipolar channels as released (elec.chanpos, FieldTrip coordsys 'mni', mm) are in
+  `sourcedata/electrodes_mni_release/sub-<SBJ>_electrodes_mni_release.tsv` (not in electrodes.tsv, whose x, y, z are n/a).
+- `sourcedata/zenodo-10023443/<SBJ>/<SBJ>_preproc_data_float64.npy`: the EXACT release float64 values of `data.trial1`
+  (samples x channels, column order in `<SBJ>_preproc_channels.tsv`), checked identical to the release.
+- NOT included: the release MAT files themselves. Their FieldTrip `cfg` fields (02_preproc, 04_proc) contain the original raw
+  file names, which encode recording dates and times, and the authors' file-system paths; recording dates must not be stored in
+  this copy. Also not included: 04_proc (authors' high-frequency activity = a feature, not a time series), the FreeSurfer
+  colin27 template, the figure archive and the figure source-data spreadsheet. Behaviour (03_events bhv) is fully in events.tsv
+  and the electrode table (05_recon elec) in channels.tsv / `sourcedata/electrodes_mni_release/`; get the original files from
+  the Zenodo record.

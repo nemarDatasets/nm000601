@@ -1,0 +1,42 @@
+[
+{
+"stem": "sub-CP24_task-targettime_ieeg",
+"max_rel_err_f32": 5.96006893870088e-08
+},
+{
+"stem": "sub-IR57_task-targettime_ieeg",
+"max_rel_err_f32": 5.9601316850111436e-08
+},
+{
+"stem": "sub-IR66_task-targettime_ieeg",
+"max_rel_err_f32": 5.9597150805691654e-08
+},
+{
+"stem": "sub-IR67_task-targettime_ieeg",
+"max_rel_err_f32": 5.960227983420838e-08
+},
+{
+"stem": "sub-IR68_task-targettime_ieeg",
+"max_rel_err_f32": 5.9597182151711806e-08
+},
+{
+"stem": "sub-IR74_task-targettime_ieeg",
+"max_rel_err_f32": 5.95945166429555e-08
+},
+{
+"stem": "sub-IR84_task-targettime_ieeg",
+"max_rel_err_f32": 5.960140873007282e-08
+},
+{
+"stem": "sub-IR85_task-targettime_ieeg",
+"max_rel_err_f32": 5.959871598717257e-08
+},
+{
+"stem": "sub-IR87_task-targettime_ieeg",
+"max_rel_err_f32": 5.9602125480160125e-08
+},
+{
+"stem": "sub-IR94_task-targettime_ieeg",
+"max_rel_err_f32": 5.959344794383902e-08
+}
+]

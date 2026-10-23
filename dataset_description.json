@@ -1,0 +1,37 @@
+{
+  "Name": "Reward prediction errors in human insula and dmPFC, preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023; Zenodo 10023443) - private NEMAR copy, derivative",
+  "BIDSVersion": "1.10.0",
+  "DatasetType": "derivative",
+  "License": "CC-BY-4.0",
+  "Authors": [
+    "Colin Hoy",
+    "David R. Quiroga-Martinez",
+    "Eduardo Sandoval",
+    "David King-Stephens",
+    "Kenneth D. Laxer",
+    "Peter Weber",
+    "Jack J. Lin",
+    "Robert T. Knight"
+  ],
+  "HowToAcknowledge": "Cite the Zenodo record doi:10.5281/zenodo.10023443 and Hoy C, Quiroga-Martinez DR et al., 'Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex', Nature Communications 2023, doi:10.1038/s41467-023-44248-1.",
+  "ReferencesAndLinks": [
+    "https://doi.org/10.5281/zenodo.10023443",
+    "https://doi.org/10.1038/s41467-023-44248-1"
+  ],
+  "SourceDatasets": [
+    {
+      "DOI": "doi:10.5281/zenodo.10023443",
+      "URL": "https://zenodo.org/records/10023443"
+    }
+  ],
+  "GeneratedBy": [
+    {
+      "Name": "Authors' FieldTrip preprocessing (Hoy et al. 2023)",
+      "Description": "Preprocessed, bipolar-referenced continuous task recordings (release 02_preproc)."
+    },
+    {
+      "Name": "dep1023e_conv.py",
+      "Description": "data.trial{1} -> BrainVision float32 per patient; bhv -> events.tsv; elec -> channels.tsv descriptions and sourcedata/electrodes_mni_release/; release files in sourcedata/. Code in code/."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+ "mode": "hoy",
+ "runs": 10,
+ "subjects": [
+  "sub-CP24",
+  "sub-IR57",
+  "sub-IR66",
+  "sub-IR67",
+  "sub-IR68",
+  "sub-IR74",
+  "sub-IR84",
+  "sub-IR85",
+  "sub-IR87",
+  "sub-IR94"
+ ],
+ "n_subjects": 10,
+ "hours": 5.6524744444444455,
+ "rt_all": true,
+ "sourcedata_identical_after_header": true,
+ "max_rel_err_f32": 5.960227983420838e-08,
+ "n_trials": 4050
+}

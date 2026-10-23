@@ -1,0 +1,16 @@
+{
+  "release_SBJ": {
+    "Description": "release patient code (folder name, bhv.SBJ)"
+  },
+  "recording_s": {
+    "Description": "duration of the released preprocessed recording",
+    "Units": "s"
+  },
+  "sampling_frequency_hz": {
+    "Description": "data.fsample",
+    "Units": "Hz"
+  },
+  "n_bipolar_channels": {
+    "Description": "number of released (bipolar) channels"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "iEEGCoordinateSystem": "Other",
+  "iEEGCoordinateUnits": "n/a",
+  "iEEGCoordinateSystemDescription": "Contact coordinates are not written here: the release gives MNI positions per bipolar channel (sourcedata/electrodes_mni_release/, from 05_recon elec.chanpos)."
+}
