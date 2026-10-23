@@ -1,0 +1,96 @@
+{
+  "version": "2.0",
+  "pipeline_stage": "validated",
+  "authors": {
+    "Colin Hoy": {
+      "orcid": "0000-0001-7422-2544",
+      "affiliations": [
+        {
+          "name": "University of California, San Francisco"
+        }
+      ]
+    },
+    "David R. Quiroga-Martinez": {
+      "orcid": "0000-0001-8242-6395"
+    },
+    "Eduardo Sandoval": {
+      "orcid": "0000-0001-6774-5574"
+    },
+    "David King-Stephens": {},
+    "Kenneth D. Laxer": {},
+    "Peter Weber": {
+      "orcid": "0000-0002-9900-4823"
+    },
+    "Jack J. Lin": {
+      "orcid": "0000-0003-1304-227X"
+    },
+    "Robert T. Knight": {
+      "orcid": "0000-0001-8686-1685"
+    }
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.10023443",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.1038/s41467-023-44248-1",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://github.com/nemarDatasets/nm000601",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://nemar.org/dataset/nm000601",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    }
+  ],
+  "title": "Reward prediction errors in human insula and dmPFC, preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023; Zenodo 10023443) - private NEMAR copy, derivative",
+  "license": "CC-BY-4.0",
+  "dataset_type": "derivative",
+  "resource_type_general": "Dataset",
+  "modalities": [
+    "ieeg"
+  ],
+  "resource_type_specific": "iEEG Dataset",
+  "sizes": [
+    "15.40 GB (31 files)"
+  ],
+  "formats": [
+    ".eeg",
+    ".json",
+    ".npy",
+    ".py",
+    ".tsv",
+    ".vhdr",
+    ".vmrk"
+  ],
+  "description": "Preprocessed, bipolar-referenced stereo-EEG (SEEG) recordings from 10 patients performing a reward learning task, derived from the Hoy, Quiroga-Martinez et al. 2023 Zenodo release. The data support analysis of asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex. Continuous task recordings are provided in BrainVision format with trial-wise behavioral events, channel descriptions, and MNI electrode positions.",
+  "methods_description": "Each run is the authors' FieldTrip-preprocessed, bipolar re-referenced whole-task recording (release 02_preproc) with sampling rates of 500 or 1000 Hz. Data were converted to float32 BrainVision files, behavior was converted to events.tsv (trial onset, response, feedback), and electrode metadata to channels.tsv. For three patients, two task runs were concatenated, producing a discontinuity marked by a run_boundary event.",
+  "keywords": [
+    {
+      "term": "SEEG"
+    },
+    {
+      "term": "intracranial EEG"
+    },
+    {
+      "term": "reward prediction error"
+    },
+    {
+      "term": "insula"
+    },
+    {
+      "term": "dorsomedial prefrontal cortex"
+    },
+    {
+      "term": "reinforcement learning"
+    }
+  ],
+  "source_hash": "78bb614a4ee38642b3d39fef64871b6a52d6ec1f8cd0c561caaf1062b726740a"
+}
