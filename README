@@ -32,3 +32,9 @@ task runs (release `bhv.run_len`), so the run is discontinuous at the `run_bound
   colin27 template, the figure archive and the figure source-data spreadsheet. Behaviour (03_events bhv) is fully in events.tsv
   and the electrode table (05_recon elec) in channels.tsv / `sourcedata/electrodes_mni_release/`; get the original files from
   the Zenodo record.
+
+## Review notes (Julien Gadonneix report, Oct 2026)
+
+- Units are `n/a`. The release's `elec` files state V for all participants, but CP24, IR57, IR66, IR68 and IR74 hold values about
+  1e6 larger than the other participants (i.e. on a µV-like scale), so one stated unit cannot hold for all files. Values are kept as
+  released; check the scale per participant before pooling.
