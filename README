@@ -38,3 +38,7 @@ task runs (release `bhv.run_len`), so the run is discontinuous at the `run_bound
 - Units are `n/a`. The release's `elec` files state V for all participants, but CP24, IR57, IR66, IR68 and IR74 hold values about
   1e6 larger than the other participants (i.e. on a µV-like scale), so one stated unit cannot hold for all files. Values are kept as
   released; check the scale per participant before pooling.
+
+## Ethics
+
+Institutional Review Boards of the University of California, Berkeley, University of California, Irvine, and California Institute of Technology; written informed consent (doi:10.1038/s41467-023-44248-1).

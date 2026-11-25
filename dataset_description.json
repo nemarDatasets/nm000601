@@ -1,5 +1,5 @@
 {
-  "Name": "Reward prediction errors in human insula and dmPFC, preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023; Zenodo 10023443) - private NEMAR copy, derivative",
+  "Name": "Reward prediction errors in human insula and dorsomedial prefrontal cortex iEEG",
   "BIDSVersion": "1.10.0",
   "DatasetType": "derivative",
   "License": "CC-BY-4.0",
@@ -33,5 +33,9 @@
       "Name": "dep1023e_conv.py",
       "Description": "data.trial{1} -> BrainVision float32 per patient; bhv -> events.tsv; elec -> channels.tsv descriptions and sourcedata/electrodes_mni_release/; release files in sourcedata/. Code in code/."
     }
+  ],
+  "Version": "1.0.1",
+  "EthicsApprovals": [
+    "Institutional Review Boards of the University of California, Berkeley, University of California, Irvine, and California Institute of Technology; written informed consent (doi:10.1038/s41467-023-44248-1)."
   ]
 }

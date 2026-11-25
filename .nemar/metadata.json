@@ -50,7 +50,7 @@
       "relation_type": "IsDescribedBy"
     }
   ],
-  "title": "Reward prediction errors in human insula and dmPFC, preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023; Zenodo 10023443) - private NEMAR copy, derivative",
+  "title": "Reward prediction errors in human insula and dorsomedial prefrontal cortex iEEG",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "resource_type_general": "Dataset",
