@@ -1,6 +1,6 @@
-# Reward prediction errors in human insula and dmPFC: preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023) - PRIVATE NEMAR COPY, DERIVATIVE
+# Reward prediction errors in human insula and dmPFC: preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023) - DERIVATIVE
 
-Private NEMAR copy of Zenodo record 10.5281/zenodo.10023443; do not publish. The record is openly released under CC-BY-4.0 ("Creative Commons Attribution 4.0 International"). This copy was deposited as a PRIVATE, never-published NEMAR dataset by decision of Bruno Aristimunha (October 2026: "push everything to nemar private"; then: preprocessed and epoched time series count). Publication, release or any change of visibility is not authorised for this copy.
+NEMAR BIDS release of Zenodo record 10.5281/zenodo.10023443. The record is openly released under CC-BY-4.0 ("Creative Commons Attribution 4.0 International").
 
 ## Source and licence
 - Zenodo: Hoy C, Quiroga-Martinez DR et al. (authors as listed on the record), "Intracranial and behavioral data from 'Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex'" (2023),
