@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Reward prediction errors in human insula and dorsomedial prefrontal cortex iEEG",
-  "description": "Preprocessed, bipolar-referenced intracranial EEG (SEEG) recordings from 10 patients performing a reward-learning task, with trial-level behavioral events and electrode annotations. The data are a BIDS derivative of the Zenodo release accompanying a study of asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex. About 5.65 hours of recordings are included in total.",
-  "methods_description": "Continuous task recordings were preprocessed by the original authors with FieldTrip and bipolar re-referenced, then converted to float32 BrainVision format. Sampling rates are 500 or 1000 Hz. Behavioral data from the release are stored in events.tsv (trial onset, response and feedback events). Electrode ROI and atlas labels are stored in channels.tsv, with MNI coordinates kept in sourcedata. For three patients, two task runs were concatenated and the recording is discontinuous at a run_boundary event.",
+  "title": "Reward prediction errors in human insula and dmPFC: preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023) - DERIVATIVE",
+  "description": "Preprocessed, bipolar-referenced stereo-EEG (SEEG) recordings from 10 patients performing a reward learning task, converted to BIDS from the authors' Zenodo release. The data accompany a study of asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex. The derivative includes continuous task recordings, trial-level behavioral events, and channel annotations with MNI coordinates.",
+  "methods_description": "Each run is the authors' FieldTrip-preprocessed, bipolar re-referenced task recording from one patient (500 or 1000 Hz), stored as float32 BrainVision files. Behavioral trial, response and feedback events are provided in events.tsv. Channel descriptions include ROI, atlas label, hemisphere and tissue type. For three patients, two task runs were concatenated, so those recordings are discontinuous.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -35,10 +35,10 @@
   },
   "keywords": [
     {
-      "term": "intracranial EEG"
+      "term": "SEEG"
     },
     {
-      "term": "stereoelectroencephalography"
+      "term": "intracranial EEG"
     },
     {
       "term": "reward prediction error"
@@ -51,11 +51,6 @@
     },
     {
       "term": "reinforcement learning"
-    },
-    {
-      "term": "Reward",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D012201"
     }
   ],
   "related_identifiers": [
@@ -99,5 +94,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "cc8555d3872591dac647b24d3b95e43b89bf2651364ab91c07bca53aa821027a"
+  "source_hash": "0d11a9b5749b54f816193fb21ea8992f9b23fc2d542be21d556cac78e3d9877d"
 }
