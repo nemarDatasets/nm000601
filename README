@@ -2,6 +2,11 @@
 
 NEMAR BIDS release of Zenodo record 10.5281/zenodo.10023443. The record is openly released under CC-BY-4.0 ("Creative Commons Attribution 4.0 International").
 
+
+## Citation and contact
+
+Colin Hoy, David R. Quiroga-Martinez, Eduardo Sandoval, David King-Stephens, Kenneth D. Laxer, Peter Weber, Jack J. Lin, Robert T. Knight. "Reward prediction errors in human insula and dmPFC: preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023) - DERIVATIVE". https://zenodo.org/records/10023443. This deposit is a signal-identical BIDS conversion of that release.
+
 ## Source and licence
 - Zenodo: Hoy C, Quiroga-Martinez DR et al. (authors as listed on the record), "Intracranial and behavioral data from 'Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex'" (2023),
   doi:10.5281/zenodo.10023443. Licence stated by the record: "Creative Commons Attribution 4.0 International" (CC-BY-4.0).
@@ -42,3 +47,12 @@ task runs (release `bhv.run_len`), so the run is discontinuous at the `run_bound
 ## Ethics
 
 Institutional Review Boards of the University of California, Berkeley, University of California, Irvine, and California Institute of Technology; written informed consent (doi:10.1038/s41467-023-44248-1).
+
+## Licence and ethics status (2026-12-02)
+
+- Licence recorded for this deposit: CC-BY-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
+- Ethics approvals recorded in dataset_description.json: Institutional Review Boards of the University of California, Berkeley, University of California, Irvine, and California Institute of Technology; written informed consent (doi:10.1038/s41467-023-44248-1)..
+
+## At a glance
+
+- 10 participant(s); task(s): targettime (conversion is signal-identical; details in Conversion below).
