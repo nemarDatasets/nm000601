@@ -34,7 +34,7 @@
       "Description": "data.trial{1} -> BrainVision float32 per patient; bhv -> events.tsv; elec -> channels.tsv descriptions and sourcedata/electrodes_mni_release/; release files in sourcedata/. Code in code/."
     }
   ],
-  "Version": "1.0.2",
+  "Version": "1.0.3",
   "EthicsApprovals": [
     "Institutional Review Boards of the University of California, Berkeley, University of California, Irvine, and California Institute of Technology; written informed consent (doi:10.1038/s41467-023-44248-1)."
   ]
