@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Reward prediction errors in human insula and dmPFC: preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023) - DERIVATIVE",
-  "description": "Preprocessed, bipolar-referenced stereo-EEG (SEEG) recordings from 10 patients performing a reward learning task, converted to BIDS from the authors' Zenodo release. The data accompany a study of asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex. The derivative includes continuous task recordings, trial-level behavioral events, and channel annotations with MNI coordinates.",
-  "methods_description": "Each run is the authors' FieldTrip-preprocessed, bipolar re-referenced task recording from one patient (500 or 1000 Hz), stored as float32 BrainVision files. Behavioral trial, response and feedback events are provided in events.tsv. Channel descriptions include ROI, atlas label, hemisphere and tissue type. For three patients, two task runs were concatenated, so those recordings are discontinuous.",
+  "description": "A BIDS-formatted derivative release of preprocessed, bipolar-referenced stereo-EEG (SEEG) recordings from 10 patients performing a reward learning task. The data accompany a study of asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex. The release includes continuous task recordings, trial-wise behavioral events, and channel annotations with MNI electrode positions, and is a signal-identical conversion of the authors' Zenodo release.",
+  "methods_description": "Intracranial SEEG recordings were preprocessed by the original authors using FieldTrip and bipolar re-referenced. They were sampled at 500 or 1000 Hz, totaling about 5.65 hours across 10 patients. Trial onset, response and feedback events were derived from the released behavioral data. Electrode ROI, atlas label, hemisphere and tissue information are given as channel descriptions, and MNI coordinates are provided in sourcedata.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -35,7 +35,7 @@
   },
   "keywords": [
     {
-      "term": "SEEG"
+      "term": "stereo-EEG"
     },
     {
       "term": "intracranial EEG"
@@ -85,6 +85,7 @@
   ],
   "formats": [
     ".eeg",
+    ".html",
     ".json",
     ".md",
     ".npy",
@@ -94,5 +95,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "0d11a9b5749b54f816193fb21ea8992f9b23fc2d542be21d556cac78e3d9877d"
+  "source_hash": "4534b738c2bdee7da9792ff81d94223c05097bbe3302dd6208c9877a9d5b06ca"
 }
