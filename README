@@ -5,7 +5,7 @@ NEMAR BIDS release of Zenodo record 10.5281/zenodo.10023443. The record is openl
 
 ## Citation and contact
 
-Colin Hoy, David R. Quiroga-Martinez, Eduardo Sandoval, David King-Stephens, Kenneth D. Laxer, Peter Weber, Jack J. Lin, Robert T. Knight. "Reward prediction errors in human insula and dmPFC: preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023) - DERIVATIVE". https://zenodo.org/records/10023443. This deposit is a signal-identical BIDS conversion of that release.
+Colin Hoy, David R. Quiroga-Martinez, Eduardo Sandoval, David King-Stephens, Kenneth D. Laxer, Peter Weber, Jack J. Lin, Robert T. Knight. "Reward prediction errors in human insula and dmPFC: preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023) - DERIVATIVE". https://zenodo.org/records/10023443. This deposit is a converted from upstream recordings BIDS conversion of that release.
 
 ## Source and licence
 - Zenodo: Hoy C, Quiroga-Martinez DR et al. (authors as listed on the record), "Intracranial and behavioral data from 'Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex'" (2023),
@@ -55,4 +55,4 @@ Institutional Review Boards of the University of California, Berkeley, Universit
 
 ## At a glance
 
-- 10 participant(s); task(s): targettime (conversion is signal-identical).
+- 10 participant(s); task(s): targettime (conversion is converted from upstream recordings).
