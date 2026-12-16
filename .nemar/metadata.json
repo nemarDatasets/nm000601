@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Reward prediction errors in human insula and dmPFC: preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023) - DERIVATIVE",
-  "description": "A BIDS-formatted derivative release of preprocessed, bipolar-referenced stereo-EEG (SEEG) recordings from 10 patients performing a reward learning task. The data accompany a study of asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex. The release includes continuous task recordings, trial-wise behavioral events, and channel annotations with MNI electrode positions, and is a signal-identical conversion of the authors' Zenodo release.",
-  "methods_description": "Intracranial SEEG recordings were preprocessed by the original authors using FieldTrip and bipolar re-referenced. They were sampled at 500 or 1000 Hz, totaling about 5.65 hours across 10 patients. Trial onset, response and feedback events were derived from the released behavioral data. Electrode ROI, atlas label, hemisphere and tissue information are given as channel descriptions, and MNI coordinates are provided in sourcedata.",
+  "description": "A BIDS derivative release of preprocessed, bipolar-referenced stereo-EEG (SEEG) recordings from 10 patients performing a target-timing task with reward feedback. The data accompany a study of asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex. Each run holds the authors' FieldTrip-preprocessed continuous task recording, with trial, response and feedback events and bipolar channel annotations including atlas labels and MNI positions.",
+  "methods_description": "Intracranial SEEG recorded from patients during a behavioral task. The authors preprocessed the data in FieldTrip and re-referenced it to a bipolar montage. Values were converted to float32 BrainVision format. Trial, response and feedback events were derived from the released behavioral data. Electrode ROI, atlas label and hemisphere information are given in the channel descriptions.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -50,7 +50,9 @@
       "term": "dorsomedial prefrontal cortex"
     },
     {
-      "term": "reinforcement learning"
+      "term": "Reward",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D012201"
     }
   ],
   "related_identifiers": [
@@ -95,5 +97,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "4534b738c2bdee7da9792ff81d94223c05097bbe3302dd6208c9877a9d5b06ca"
+  "source_hash": "66b136f6f301e4b9af00ceee0370e70bb26368cb6f65d7050680518237e146c0"
 }
