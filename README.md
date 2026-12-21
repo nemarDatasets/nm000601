@@ -1,11 +1,11 @@
-# Reward prediction errors in human insula and dmPFC: preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023) - DERIVATIVE
+# Intracranial and behavioral data from "Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex"
 
-NEMAR BIDS release of Zenodo record 10.5281/zenodo.10023443. The record is openly released under CC-BY-4.0 ("Creative Commons Attribution 4.0 International").
+NEMAR BIDS derivative release of the preprocessed SEEG subset from Zenodo record 10.5281/zenodo.10023443. The record is openly released under CC-BY-4.0 ("Creative Commons Attribution 4.0 International").
 
 
 ## Citation and contact
 
-Colin Hoy, David R. Quiroga-Martinez, Eduardo Sandoval, David King-Stephens, Kenneth D. Laxer, Peter Weber, Jack J. Lin, Robert T. Knight. "Reward prediction errors in human insula and dmPFC: preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023) - DERIVATIVE". https://zenodo.org/records/10023443. This deposit is a converted from upstream recordings BIDS conversion of that release.
+Colin Hoy, David R. Quiroga-Martinez, Eduardo Sandoval, David King-Stephens, Kenneth D. Laxer, Peter Weber, Jack J. Lin, Robert T. Knight. "Intracranial and behavioral data from Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex". https://zenodo.org/records/10023443. This deposit is the preprocessed SEEG subset converted to BIDS.
 
 ## Source and licence
 - Zenodo: Hoy C, Quiroga-Martinez DR et al. (authors as listed on the record), "Intracranial and behavioral data from 'Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex'" (2023),
@@ -18,8 +18,9 @@ bipolar re-referenced. It is continuous, except for CP24, IR87, IR94: there the 
 task runs (release `bhv.run_len`), so the run is discontinuous at the `run_boundary` event (`RecordingType` = discontinuous).
 
 ## Contents
-- 10 patients (`sub-<SBJ>` = release patient code), 5.6525 h of recording in total, sampling rates as released
+- 10 subjects (`sub-CP24`, `sub-IR57`, `sub-IR66`, `sub-IR67`, `sub-IR68`, `sub-IR74`, `sub-IR84`, `sub-IR85`, `sub-IR87`, `sub-IR94`), 0 sessions, 5.6525 h of recording in total, sampling rates as released
   (data.fsample; 500 or 1000 Hz).
+- The 10 BrainVision SEEG recordings have channel counts 60, 108, 84, 114, 65, 73, 112, 86, 80, and 66 respectively in the subject order above. The recordings are 500 Hz or 1000 Hz and total 5.6525 h.
 - Values: float32 BrainVision = float32 cast of the release float64 values (max relative difference 5.96e-08); the exact values
   are in `sourcedata/zenodo-10023443/<SBJ>/02_preproc/`. The release states no unit (`n/a`); value magnitudes differ between
   patients (code/conversion_report.json lists value_absmax per patient), so do not assume one unit for all.
@@ -28,9 +29,8 @@ task runs (release `bhv.run_len`), so the run is discontinuous at the `run_bound
   per-trial fields (trial number, block, condition (release `cond`), hit, score, RT, tolerance, feedback, sound, ITI, run, time).
 - Channels: release bipolar labels; channels.tsv `description` gives the release elec ROI / gROI / atlas label / hemisphere /
   tissue. MNI positions of the bipolar channels as released (elec.chanpos, FieldTrip coordsys 'mni', mm) are in
-  `sourcedata/electrodes_mni_release/sub-<SBJ>_electrodes_mni_release.tsv` (not in electrodes.tsv, whose x, y, z are n/a).
-- `sourcedata/zenodo-10023443/<SBJ>/<SBJ>_preproc_data_float64.npy`: the EXACT release float64 values of `data.trial1`
-  (samples x channels, column order in `<SBJ>_preproc_channels.tsv`), checked identical to the release.
+  `sourcedata/electrodes_mni_release/` contains the files named `sub-<ID>_electrodes_mni_release.tsv` (not in electrodes.tsv, whose x, y, z are n/a).
+- `sourcedata/zenodo-10023443/<SBJ>/02_preproc/<SBJ>_preproc_data_float64.npy`: each of the 10 retained `.npy` files contains the EXACT release float64 values of `data.trial1` (samples x channels, column order in the matching `<SBJ>_preproc_channels.tsv`), checked identical to the release. These arrays will be hydrated and privacy-reviewed before publication.
 - NOT included: the release MAT files themselves. Their FieldTrip `cfg` fields (02_preproc, 04_proc) contain the original raw
   file names, which encode recording dates and times, and the authors' file-system paths; recording dates must not be stored in
   this copy. Also not included: 04_proc (authors' high-frequency activity = a feature, not a time series), the FreeSurfer
@@ -56,3 +56,17 @@ Institutional Review Boards of the University of California, Berkeley, Universit
 ## At a glance
 
 - 10 participant(s); task(s): targettime (conversion is converted from upstream recordings).
+
+## Directory layout
+
+```text
+README.md, CHANGES, LICENSE, dataset_description.json
+participants.tsv, participants.json, .bidsignore
+code/                         conversion script, helper, reports, and documentation
+derivatives/neuralreport/     neural report derivative and report metadata
+sourcedata/electrodes_mni_release/
+                              sub-<ID>_electrodes_mni_release.tsv files
+sourcedata/zenodo-10023443/<ID>/02_preproc/
+                              retained float64 .npy arrays and source channel tables
+sub-<ID>/ieeg/                one BrainVision SEEG recording and BIDS sidecars per subject
+```

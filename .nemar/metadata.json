@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Reward prediction errors in human insula and dmPFC: preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023) - DERIVATIVE",
+  "title": "Intracranial and behavioral data from \"Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex\"",
   "description": "A BIDS derivative release of preprocessed, bipolar-referenced stereo-EEG (SEEG) recordings from 10 patients performing a target-timing task with reward feedback. The data accompany a study of asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex. Each run holds the authors' FieldTrip-preprocessed continuous task recording, with trial, response and feedback events and bipolar channel annotations including atlas labels and MNI positions.",
   "methods_description": "Intracranial SEEG recorded from patients during a behavioral task. The authors preprocessed the data in FieldTrip and re-referenced it to a bipolar montage. Values were converted to float32 BrainVision format. Trial, response and feedback events were derived from the released behavioral data. Electrode ROI, atlas label and hemisphere information are given in the channel descriptions.",
   "license": "CC-BY-4.0",

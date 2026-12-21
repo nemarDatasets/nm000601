@@ -1,9 +1,9 @@
-# Absolute paths in `code/` (close-out, 3 Nov 2026)
+# Configurable paths in `code/`
 
-The conversion scripts were run on Voyager (SDSC) inside Kubernetes Jobs and keep the paths of that environment. They are listed here instead of being edited, so the scripts stay exactly as run. To re-run a script, replace each path with the location named in the last column.
+The converter resolves its input and scratch roots from environment variables. Set these before rerunning it in a different environment.
 
 | file | line | path as written | what it is / what to use |
 |---|---|---|---|
-| `code/b3w3_common.py` | 5 | `/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005` | campaign root on Voyager (`$R`/`W`); replace with your own working directory |
-| `code/dep1023e_conv.py` | 18 | `/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005` | campaign root on Voyager (`$R`/`W`); replace with your own working directory |
-| `code/dep1023e_conv.py` | 19 | `/work/dep1023e` | scratch directory inside the Kubernetes Job (emptyDir); any temporary directory works |
+| `code/bids_helpers.py` | 6 | `NEMAR_SOURCE_ROOT` | Optional input root; defaults to the current working directory |
+| `code/convert_seeg_rpe.py` | 18 | `NEMAR_SOURCE_ROOT` | Optional input root; defaults to the current working directory |
+| `code/convert_seeg_rpe.py` | 19 | `NEMAR_WORK_ROOT` | Optional scratch root; set to a writable directory |

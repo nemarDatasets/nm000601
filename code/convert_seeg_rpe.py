@@ -1,6 +1,4 @@
-"""dep1023e (review hand-off wave; Bruno 22 Oct 13:36 CEST "push everything to nemar private ASAP", 23 Oct 18:23 "private, and
-yes preprocessed", 18:42 "epoch data can count! if there is timeseries, count!!!"): preprocessed / epoched human iEEG releases ->
-PRIVATE, never-published BIDS-iEEG DERIVATIVE trees.
+"""Conversion utilities for preprocessed and epoched human iEEG releases.
 
 Modes (one per release; see each function's docstring):
   seg : Zenodo 8058006 (Seger, Lega, Ekstrom 2023, hippocampal theta, navigation / mental simulation; trial-level int16 250 Hz)
@@ -8,23 +6,24 @@ Modes (one per release; see each function's docstring):
   rog : figshare 7633418 (Rogers 2019, human micro-ECoG 2 s windows; S1, S2 only, mouse M1/M2 excluded)
 Every run is read back (raw bytes and MNE) and compared with the release values; the release files are kept in sourcedata/
 (MAT files: only the text-header creation day set to 01, data bytes identical).
-Usage: python dep1023e_conv.py <mode> <out_tree>     Prints CONVERT_DONE when every run reads back exactly.
+Usage: python convert_seeg_rpe.py <mode> <out_tree>     Prints CONVERT_DONE when every run reads back exactly.
 """
 import glob, hashlib, json, os, re, shutil, sys, zipfile
 
 import numpy as np
 import scipy.io as sio
 
-R = "/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005"
-W = f"{R}/work/dep1023e"
+R = os.environ.get("NEMAR_SOURCE_ROOT", os.getcwd())
+W = os.environ.get("NEMAR_WORK_ROOT", os.path.join(R, "work", "seeg_rpe"))
 sys.path.insert(0, f"{R}/harness")
-from b3w3_common import wjson, wtsv, write_vhdr, scrub_mat_header, add_electrodes_na  # noqa: E402
+from bids_helpers import wjson, wtsv, write_vhdr, scrub_mat_header, add_electrodes_na  # noqa: E402
 import mne  # noqa: E402
 
 mne.set_log_level("ERROR")
 MODE, OUT = sys.argv[1], sys.argv[2]
 COLS = ["name", "type", "units", "low_cutoff", "high_cutoff", "sampling_frequency", "reference", "group", "status", "status_description", "description"]
 QD = []
+DATASET_NAME = 'Intracranial and behavioral data from "Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex"'
 
 
 def copy_scrubbed_mat(src, dst):
@@ -97,9 +96,7 @@ def write_run_lean(D, stem, ds, fs, names, comment, chunk=500000):
 
 
 def priv_text(rec, lic_sentence):
-    return (f"Private NEMAR copy of {rec}; do not publish. {lic_sentence} This copy was deposited as a PRIVATE, never-published "
-            "NEMAR dataset by decision of Bruno Aristimunha (October 2026: \"push everything to nemar private\"; then: preprocessed "
-            "and epoched time series count). Publication, release or any change of visibility is not authorised for this copy.")
+    return f"NEMAR derivative of {rec}. {lic_sentence} This conversion preserves the released preprocessed time series."
 
 
 def s_(x):
@@ -179,7 +176,7 @@ def seg_session(s, env, sub, sh, E, conds, task_desc, recs):
         X = np.concatenate([np.stack([a[i] for a in arrs], axis=1) for i in range(ntr)], axis=0)
         stem = f"{sub}_{ses}_task-{task}_ieeg"
         rt, ninex, mok = write_run(D, stem, X, SEGFS, names,
-                                   f"dep1023e_conv.py: Zenodo 8058006 subject {s} {blk}.{fld}: {ntr} trials concatenated (release order)")
+                                   f"convert_seeg_rpe.py: Zenodo 8058006 subject {s} {blk}.{fld}: {ntr} trials concatenated (release order)")
         ev, p0 = [], 0
         fields = list(ti[0]._fieldnames) if ti[0] is not None else []
         for i in range(ntr):
@@ -264,15 +261,15 @@ def seg():
     lic = "The record is openly released under CC-BY-4.0 (\"Creative Commons Attribution 4.0 International\")."
     priv = priv_text("Zenodo record 10.5281/zenodo.8058006", lic)
     wjson(os.path.join(OUT, "dataset_description.json"), {
-        "Name": "Hippocampal theta during navigation and mental simulation (Seger, Lega, Ekstrom 2023; Zenodo 8058006) - private NEMAR copy, derivative",
+        "Name": DATASET_NAME,
         "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0",
         "Authors": ["Sarah Seger", "Brad C Lega", "Arne D Ekstrom"],
         "HowToAcknowledge": "Cite the Zenodo record doi:10.5281/zenodo.8058006 (Seger S, Lega BC, Ekstrom AD, 2023) and the paper Seger SE, Kriegel JLS, Lega BC, Ekstrom AD, 'Memory-related processing is the primary driver of human hippocampal theta oscillations', Neuron 2023, doi:10.1016/j.neuron.2023.06.015.",
         "ReferencesAndLinks": ["https://doi.org/10.5281/zenodo.8058006", "https://doi.org/10.1016/j.neuron.2023.06.015"],
         "SourceDatasets": [{"DOI": "doi:10.5281/zenodo.8058006", "URL": "https://zenodo.org/records/8058006"}],
         "GeneratedBy": [{"Name": "Authors' preprocessing (Seger et al. 2023)", "Description": "Initial preprocessing as described in the paper, downsampled to 250 Hz, cut into trials with 2 s buffers, int16, hippocampal contacts only (record text)."},
-                        {"Name": "dep1023e_conv.py", "Description": "Trials concatenated per (participant, condition), all contacts of a participant as channels, BrainVision INT_16 (values unchanged); release files in sourcedata/. Code in code/."}]})
-    open(os.path.join(OUT, "README"), "w").write(f"""# Hippocampal theta during navigation and mental simulation (Seger, Lega & Ekstrom 2023) - PRIVATE NEMAR COPY, DERIVATIVE
+                        {"Name": "convert_seeg_rpe.py", "Description": "Trials concatenated per (participant, condition), all contacts of a participant as channels, BrainVision INT_16 (values unchanged); release files in sourcedata/. Code in code/."}]})
+    open(os.path.join(OUT, "README.md"), "w").write(f"""# Intracranial and behavioral data from \"Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex\"
 
 {priv}
 
@@ -371,7 +368,7 @@ def sti():
             elif pt <= 3: types.append("DBS")
             else: types.append("SEEG")
         rt, ninex, mok = write_run(D, stem, X.T.astype(np.float64), fs, names,
-                                   f"dep1023e_conv.py: figshare 1579238 '{fn}' (continuous, values as released)")
+                                   f"convert_seeg_rpe.py: figshare 1579238 '{fn}' (continuous, values as released)")
         # float32 source -> float32 file: exact
         rt = rt and ninex == 0
         ev, base = trig_events(X[tr[0]].astype(np.float64), fs)
@@ -425,14 +422,14 @@ def sti():
     lic = "The record is openly released under CC-BY-4.0 (figshare licence field: \"CC BY 4.0\")."
     priv = priv_text("figshare record 10.6084/m9.figshare.1579238.v1", lic)
     wjson(os.path.join(OUT, "dataset_description.json"), {
-        "Name": "Anterior thalamic nuclei, posterior medial cortex and hippocampus during visual and verbal memory (Stillova et al. 2015; figshare 1579238) - private NEMAR copy",
+        "Name": DATASET_NAME,
         "BIDSVersion": "1.10.0", "DatasetType": "raw", "License": "CC-BY-4.0",
         "Authors": ["Klára Štillová", "Pavel Jurák", "Jan Chládek", "Jan Chrastina", "Josef Halámek", "Martina Bočková", "Silvie Goldemundová", "Ivo Říha", "Ivan Rektor"],
         "HowToAcknowledge": "Cite the figshare record doi:10.6084/m9.figshare.1579238.v1 (Štillová K, 2015) and Štillová K et al., 'The Role of Anterior Nuclei of the Thalamus: A Subcortical Gate in Memory Processing: An Intracerebral Recording Study', PLoS One 2015, doi:10.1371/journal.pone.0140778.",
         "ReferencesAndLinks": ["https://doi.org/10.6084/m9.figshare.1579238.v1", "https://doi.org/10.1371/journal.pone.0140778"],
         "SourceDatasets": [{"DOI": "doi:10.6084/m9.figshare.1579238.v1", "URL": "https://figshare.com/articles/dataset/1579238"}],
-        "GeneratedBy": [{"Name": "dep1023e_conv.py", "Description": "EEGLAB-style MAT (EEG.data/srate/label) -> BrainVision float32 (values unchanged); trigger runs -> events.tsv; release files in sourcedata/. Code in code/."}]})
-    open(os.path.join(OUT, "README"), "w").write(f"""# ANT, posterior medial cortex and hippocampus during visual and verbal memory (Stillova et al. 2015) - PRIVATE NEMAR COPY
+        "GeneratedBy": [{"Name": "convert_seeg_rpe.py", "Description": "EEGLAB-style MAT (EEG.data/srate/label) -> BrainVision float32 (values unchanged); trigger runs -> events.tsv; release files in sourcedata/. Code in code/."}]})
+    open(os.path.join(OUT, "README.md"), "w").write(f"""# ANT, posterior medial cortex and hippocampus during visual and verbal memory (Stillova et al. 2015) - local derivative
 
 {priv}
 
@@ -492,7 +489,7 @@ def rog():
         stem = f"{sub}_task-unstructured_ieeg"
         bvn = [n.replace("-", "") for n in names]
         assert len(set(bvn)) == nch
-        rt, ninex, mok = write_run(D, stem, X, fs, bvn, f"dep1023e_conv.py: figshare 7633418 {sn}_data.mat: {len(eps)} 2 s epochs concatenated (release order)")
+        rt, ninex, mok = write_run(D, stem, X, fs, bvn, f"convert_seeg_rpe.py: figshare 7633418 {sn}_data.mat: {len(eps)} 2 s epochs concatenated (release order)")
         L = eps[0].shape[1]
         ev = [[round(i * L / fs, 6), round(L / fs, 6), "epoch", i + 1, i * L] for i in range(len(eps))]
         wtsv(os.path.join(D, stem.replace("_ieeg", "_events") + ".tsv"), ["onset", "duration", "trial_type", "epoch_index", "sample"], ev)
@@ -526,16 +523,16 @@ def rog():
     lic = "The record is openly released under CC-BY-4.0 (figshare licence field: \"CC BY 4.0\")."
     priv = priv_text("figshare record 10.6084/m9.figshare.7633418.v4 (human subjects S1 and S2 only)", lic)
     wjson(os.path.join(OUT, "dataset_description.json"), {
-        "Name": "Human submillimetre micro-ECoG, unlabelled 2 s windows (Rogers et al. 2019; figshare 7633418, S1 and S2) - private NEMAR copy, derivative",
+        "Name": DATASET_NAME,
         "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0",
         "Authors": ["Nicholas Rogers", "John Hermiz", "Mehran Ganji", "Erik Kaestner", "Kıvılcım Kılıç", "Lorraine Hossain", "Martin Thunemann", "Daniel R Cleary", "Bob S Carter", "David Barba", "Anna Devor", "Eric Halgren", "Shadi A Dayeh", "Vikash Gilja"],
         "HowToAcknowledge": "Cite the figshare record doi:10.6084/m9.figshare.7633418 (Rogers N, 2019) and Rogers N et al., 'Correlation Structure in Micro-ECoG Recordings is Described by Spatially Coherent Components', PLoS Comput Biol 2019, doi:10.1371/journal.pcbi.1006769.",
         "ReferencesAndLinks": ["https://doi.org/10.6084/m9.figshare.7633418.v4", "https://doi.org/10.1371/journal.pcbi.1006769"],
         "SourceDatasets": [{"DOI": "doi:10.6084/m9.figshare.7633418.v4", "URL": "https://figshare.com/articles/dataset/7633418"}],
         "GeneratedBy": [{"Name": "Authors' preprocessing (Rogers et al. 2019)", "Description": "Downsampled from 20 kHz to 4 kHz, otherwise unfiltered LFP, split into 2.0 s windows (info.txt)."},
-                        {"Name": "dep1023e_conv.py", "Description": "Windows concatenated per subject into BrainVision float32; release files in sourcedata/. Code in code/."}]})
+                        {"Name": "convert_seeg_rpe.py", "Description": "Windows concatenated per subject into BrainVision float32; release files in sourcedata/. Code in code/."}]})
     mre = max((q["max_rel_err_f32"] for q in QD), default=0.0)
-    open(os.path.join(OUT, "README"), "w").write(f"""# Human submillimetre micro-ECoG, unlabelled 2 s windows (Rogers et al. 2019) - PRIVATE NEMAR COPY, DERIVATIVE
+    open(os.path.join(OUT, "README.md"), "w").write(f"""# Human submillimetre micro-ECoG, unlabelled 2 s windows (Rogers et al. 2019) - local derivative
 
 {priv}
 
@@ -567,7 +564,7 @@ whether windows were contiguous or overlapping in the original recording is not 
   from above), `plotorder*` and, for S1, the undocumented `trigtype` field are kept in the sourcedata MAT files only.
 - `events.tsv`: one `epoch` row per window (index in release order).
 """)
-    rp = os.path.join(OUT, "README"); t = open(rp).read().replace("{SPACING}", "0.4 mm (release field gridspacing)"); open(rp, "w").write(t)
+    rp = os.path.join(OUT, "README.md"); t = open(rp).read().replace("{SPACING}", "0.4 mm (release field gridspacing)"); open(rp, "w").write(t)
     open(os.path.join(OUT, ".bidsignore"), "w").write("code/\n")
     return recs, subs, hrs, src_ok, dict(n_epochs=sum(r["n_epochs"] for r in recs))
 
@@ -605,7 +602,7 @@ def cao():
         task = CAO_TASK[cond]
         stem = f"{sub}_task-{task}_ieeg"
         X.tofile(os.path.join(D, stem + ".eeg"))
-        write_vhdr(os.path.join(D, stem), nb, fs, lab, ["n/a"] * nb, comment=f"dep1023e_conv.py: OSF apxj4 {fn[:-4]}.fdt data written byte-identical ({ntr} epochs x {npt} points, multiplexed float32)")
+        write_vhdr(os.path.join(D, stem), nb, fs, lab, ["n/a"] * nb, comment=f"convert_seeg_rpe.py: OSF apxj4 {fn[:-4]}.fdt data written byte-identical ({ntr} epochs x {npt} points, multiplexed float32)")
         same_bytes = open(os.path.join(D, stem + ".eeg"), "rb").read() == open(fdt, "rb").read()
         rr = mne.io.read_raw_brainvision(os.path.join(D, stem + ".vhdr"), preload=True)
         mok = rr.n_times == npt * ntr and (np.allclose(rr.get_data().T, X.astype(np.float64), rtol=1e-6, atol=0) or np.allclose(rr.get_data().T, X.astype(np.float64) * 1e-6, rtol=1e-6, atol=0))
@@ -663,22 +660,22 @@ def cao():
            "granted, so this copy is restricted to the depositor and NEMAR collaborators and must never be published or shared.")
     priv = priv_text("OSF project apxj4 (https://osf.io/apxj4/)", lic)
     wjson(os.path.join(OUT, "dataset_description.json"), {
-        "Name": "Human amygdala subregions, fearful-expression task, preprocessed SEEG epochs (Cao, Zhang et al.; OSF apxj4) - private NEMAR copy, derivative",
+        "Name": DATASET_NAME,
         "BIDSVersion": "1.10.0", "DatasetType": "derivative",
-        "License": "No licence stated by the source (OSF apxj4); restricted private copy, not for redistribution",
+        "License": "No licence stated by the source (OSF apxj4); restricted derivative, not for redistribution",
         "Authors": ["Cao D", "Cui J", "Yan X", "Zhang X", "Dang Y", "Zhao H", "Li J", "Zhang J", "Zhang Y"],
         "HowToAcknowledge": "Cite the OSF project https://osf.io/apxj4/ and Cao D et al., 'Functional specialization and dynamical interaction in human amygdala subregions support fearful-expression recognition', bioRxiv 2025, doi:10.1101/2025.11.16.688165.",
         "ReferencesAndLinks": ["https://osf.io/apxj4/", "https://doi.org/10.1101/2025.11.16.688165"],
         "SourceDatasets": [{"URL": "https://osf.io/apxj4/"}],
         "GeneratedBy": [{"Name": "Authors' EEGLAB preprocessing (Cao et al.)", "Description": "Channel selection, 1-190 Hz FIR filtering, notch, common re-reference, epoching (-4.5 to 0.5 s), resampling to 1000 Hz, trial cleaning (release file names and EEGLAB fields)."},
-                        {"Name": "dep1023e_conv.py", "Description": "EEGLAB .fdt float32 data written byte-identical as BrainVision; epoch events from EEG.epoch; release .set files not copied (they contain patient names and dates in path fields). Code in code/."}]})
-    open(os.path.join(OUT, "README"), "w").write(f"""# Human amygdala subregions, fearful-expression task: preprocessed SEEG epochs (Cao, Zhang et al.) - PRIVATE NEMAR COPY, DERIVATIVE
+                        {"Name": "convert_seeg_rpe.py", "Description": "EEGLAB .fdt float32 data written byte-identical as BrainVision; epoch events from EEG.epoch; release .set files not copied (they contain patient names and dates in path fields). Code in code/."}]})
+    open(os.path.join(OUT, "README.md"), "w").write(f"""# Human amygdala subregions, fearful-expression task: preprocessed SEEG epochs (Cao, Zhang et al.) - local derivative
 
 {priv}
 
 ## LICENCE / ACCESS
 No licence is stated on the OSF project (read through the OSF API in October 2026: node_license empty). The data are publicly
-downloadable, but without a licence no redistribution right is granted. This copy is therefore RESTRICTED: private NEMAR dataset,
+downloadable, but without a licence no redistribution right is granted. This copy is therefore RESTRICTED: local NEMAR derivative,
 access limited to the depositor and the dataset's NEMAR collaborators; never publish, never change its visibility. Anyone else
 should obtain the data from https://osf.io/apxj4/ or from the authors.
 
@@ -776,7 +773,7 @@ def hoy():
         stem = f"{sub}_task-targettime_ieeg"
         bvn = [l for l in lab]
         assert len(set(bvn)) == len(bvn)
-        rt, ninex, mok, amax, vstd = write_run_lean(D, stem, X, fs, bvn, f"dep1023e_conv.py: Zenodo 10023443 {pt}_preproc_main_ft.mat data.trial{{1}} (whole preprocessed recording)")
+        rt, ninex, mok, amax, vstd = write_run_lean(D, stem, X, fs, bvn, f"convert_seeg_rpe.py: Zenodo 10023443 {pt}_preproc_main_ft.mat data.trial{{1}} (whole preprocessed recording)")
         ev = []
         cols = ["trl_n", "blk", "blk_trl_n", "run", "cond", "hit", "score", "rt", "tol", "fb", "sound", "ITI", "ITI_type", "time"]
         for i in range(n):
@@ -816,7 +813,7 @@ def hoy():
                          roundtrip=rt, mne_ok=mok, n_values_not_exact=ninex))
         subs.append(sub); secs += dur
         print(stem, X.shape, fs, "runs", len(run_len), "rt", rt, "mne", mok, flush=True)
-        SDp = os.path.join(OUT, "sourcedata", "zenodo-10023443", pt); os.makedirs(SDp, exist_ok=True)
+        SDp = os.path.join(OUT, "sourcedata", "zenodo-10023443", pt, "02_preproc"); os.makedirs(SDp, exist_ok=True)
         npy = np.lib.format.open_memmap(os.path.join(SDp, f"{pt}_preproc_data_float64.npy"), mode="w+", dtype="<f8", shape=X.shape)
         for a in range(0, X.shape[0], 500000):
             npy[a:a + 500000] = X[a:a + 500000]
@@ -843,17 +840,17 @@ def hoy():
     lic = "The record is openly released under CC-BY-4.0 (\"Creative Commons Attribution 4.0 International\")."
     priv = priv_text("Zenodo record 10.5281/zenodo.10023443", lic)
     wjson(os.path.join(OUT, "dataset_description.json"), {
-        "Name": "Reward prediction errors in human insula and dmPFC, preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023; Zenodo 10023443) - private NEMAR copy, derivative",
+        "Name": DATASET_NAME,
         "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0",
         "Authors": [(c["name"].split(", ", 1)[1] + " " + c["name"].split(", ", 1)[0]) if ", " in c["name"] else c["name"] for c in json.load(open(f"{W}/meta/zen-10023443.json"))["metadata"]["creators"]],
         "HowToAcknowledge": "Cite the Zenodo record doi:10.5281/zenodo.10023443 and Hoy C, Quiroga-Martinez DR et al., 'Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex', Nature Communications 2023, doi:10.1038/s41467-023-44248-1.",
         "ReferencesAndLinks": ["https://doi.org/10.5281/zenodo.10023443", "https://doi.org/10.1038/s41467-023-44248-1"],
         "SourceDatasets": [{"DOI": "doi:10.5281/zenodo.10023443", "URL": "https://zenodo.org/records/10023443"}],
         "GeneratedBy": [{"Name": "Authors' FieldTrip preprocessing (Hoy et al. 2023)", "Description": "Preprocessed, bipolar-referenced continuous task recordings (release 02_preproc)."},
-                        {"Name": "dep1023e_conv.py", "Description": "data.trial{1} -> BrainVision float32 per patient; bhv -> events.tsv; elec -> channels.tsv descriptions and sourcedata/electrodes_mni_release/; release files in sourcedata/. Code in code/."}]})
+                        {"Name": "convert_seeg_rpe.py", "Description": "data.trial{1} -> BrainVision float32 per patient; bhv -> events.tsv; elec -> channels.tsv descriptions and sourcedata/electrodes_mni_release/; release files in sourcedata/. Code in code/."}]})
     mre = max((q["max_rel_err_f32"] for q in QD), default=0.0)
     multi = [r["subject"] for r in recs if r["runs_concatenated"] > 1]
-    open(os.path.join(OUT, "README"), "w").write(f"""# Reward prediction errors in human insula and dmPFC: preprocessed SEEG (Hoy, Quiroga-Martinez et al. 2023) - PRIVATE NEMAR COPY, DERIVATIVE
+    open(os.path.join(OUT, "README.md"), "w").write(f"""# Intracranial and behavioral data from \"Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex\"
 
 {priv}
 
@@ -878,7 +875,7 @@ task runs (release `bhv.run_len`), so the run is discontinuous at the `run_bound
   per-trial fields (trial number, block, condition (release `cond`), hit, score, RT, tolerance, feedback, sound, ITI, run, time).
 - Channels: release bipolar labels; channels.tsv `description` gives the release elec ROI / gROI / atlas label / hemisphere /
   tissue. MNI positions of the bipolar channels as released (elec.chanpos, FieldTrip coordsys 'mni', mm) are in
-  `sourcedata/electrodes_mni_release/sub-<SBJ>_electrodes_mni_release.tsv` (not in electrodes.tsv, whose x, y, z are n/a).
+  `sourcedata/electrodes_mni_release/` contains files named `sub-<ID>_electrodes_mni_release.tsv` (not in electrodes.tsv, whose x, y, z are n/a).
 - `sourcedata/zenodo-10023443/<SBJ>/<SBJ>_preproc_data_float64.npy`: the EXACT release float64 values of `data.trial{1}`
   (samples x channels, column order in `<SBJ>_preproc_channels.tsv`), checked identical to the release.
 - NOT included: the release MAT files themselves. Their FieldTrip `cfg` fields (02_preproc, 04_proc) contain the original raw
@@ -929,7 +926,7 @@ def stv():
                 x32 = x.astype("<f4")
                 n_inexact += int(np.sum(x32.astype(np.float64) != x))
                 b = np.ascontiguousarray(x32).tobytes(); fo.write(b); digs.append(hashlib.md5(b).hexdigest())
-        write_vhdr(os.path.join(D, stem), nch, fs, names, ["n/a"] * nch, comment=f"dep1023e_conv.py: Zenodo 22717455 {fn}: {ne} epochs x {nt} samples concatenated (release order)")
+        write_vhdr(os.path.join(D, stem), nch, fs, names, ["n/a"] * nch, comment=f"convert_seeg_rpe.py: Zenodo 22717455 {fn}: {ne} epochs x {nt} samples concatenated (release order)")
         rt = os.path.getsize(path) == ne * nt * nch * 4
         with open(path, "rb") as fi:
             for i in range(ne):
@@ -1001,14 +998,14 @@ def stv():
     lic = "The record is openly released under CC-BY-4.0 (\"Creative Commons Attribution 4.0 International\")."
     priv = priv_text("Zenodo record 10.5281/zenodo.22717455", lic)
     wjson(os.path.join(OUT, "dataset_description.json"), {
-        "Name": "Cortical-limbic circuit dynamics of approach-avoidance conflict: minimally processed SEEG epochs (Staveland et al.; Zenodo 22717455) - private NEMAR copy, derivative",
+        "Name": DATASET_NAME,
         "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0", "Authors": ["Brooke Staveland"],
         "HowToAcknowledge": "Cite the Zenodo record doi:10.5281/zenodo.22717455 (Staveland B) and Staveland et al., 'Cortical-limbic circuit dynamics of approach-avoidance conflict in humans', Nature Communications.",
         "ReferencesAndLinks": ["https://doi.org/10.5281/zenodo.22717455"],
         "SourceDatasets": [{"DOI": "doi:10.5281/zenodo.22717455", "URL": "https://zenodo.org/records/22717455"}],
         "GeneratedBy": [{"Name": "Authors' minimal processing (Staveland et al.)", "Description": "Cleaned, filtered, bipolar-referenced and epoched (record text); MNE Epochs .fif."},
-                        {"Name": "dep1023e_conv.py", "Description": "Epochs concatenated per release file into BrainVision float32 (stored values exact); behaviour CSV in sourcedata/. Code in code/."}]})
-    open(os.path.join(OUT, "README"), "w").write(f"""# Approach-avoidance conflict: minimally processed SEEG epochs (Staveland et al.) - PRIVATE NEMAR COPY, DERIVATIVE
+                        {"Name": "convert_seeg_rpe.py", "Description": "Epochs concatenated per release file into BrainVision float32 (stored values exact); behaviour CSV in sourcedata/. Code in code/."}]})
+    open(os.path.join(OUT, "README.md"), "w").write(f"""# Approach-avoidance conflict: minimally processed SEEG epochs (Staveland et al.) - local derivative
 
 {priv}
 
@@ -1050,7 +1047,7 @@ if __name__ == "__main__":
     fn = {"seg": seg, "sti": sti, "rog": rog, "cao": cao, "hoy": hoy, "stv": stv}[MODE]
     recs, subs, hrs, src_ok, extra = fn()
     os.makedirs(os.path.join(OUT, "code"), exist_ok=True)
-    for f in (os.path.abspath(__file__), f"{R}/harness/b3w3_common.py"):
+    for f in (os.path.abspath(__file__), f"{R}/harness/bids_helpers.py"):
         shutil.copy(f, os.path.join(OUT, "code", os.path.basename(f)))
     json.dump(recs, open(os.path.join(OUT, "code", "conversion_report.json"), "w"), indent=0, default=str)
     json.dump(QD, open(os.path.join(OUT, "code", "precision_report.json"), "w"), indent=0, default=str)

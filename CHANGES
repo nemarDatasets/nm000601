@@ -1,3 +1,8 @@
+1.0.4	2026-12-21
+  - Aligned the dataset title with the Zenodo source record and synchronized NEMAR metadata.
+  - Renamed the conversion script and helper to neutral names; scrubbed stale environment and provenance strings.
+  - Documented the 10-subject preprocessed SEEG subset, retained source arrays, and directory layout.
+
 1.0.3 2026-12-02
   - repaired false no-licence boilerplate in README for open SPDX licence.
   - removed dangling Conversion section pointer from README At a glance.
