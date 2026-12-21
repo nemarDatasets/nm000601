@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Intracranial and behavioral data from \"Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex\"",
-  "description": "A BIDS derivative release of preprocessed, bipolar-referenced stereo-EEG (SEEG) recordings from 10 patients performing a target-timing task with reward feedback. The data accompany a study of asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex. Each run holds the authors' FieldTrip-preprocessed continuous task recording, with trial, response and feedback events and bipolar channel annotations including atlas labels and MNI positions.",
-  "methods_description": "Intracranial SEEG recorded from patients during a behavioral task. The authors preprocessed the data in FieldTrip and re-referenced it to a bipolar montage. Values were converted to float32 BrainVision format. Trial, response and feedback events were derived from the released behavioral data. Electrode ROI, atlas label and hemisphere information are given in the channel descriptions.",
+  "description": "Preprocessed stereo-EEG (SEEG) recordings and behavioral data from ten patients performing a time-targeting reward task, released as a BIDS derivative of the Zenodo deposit accompanying Hoy et al. (2023). The recordings are bipolar re-referenced FieldTrip-preprocessed continuous task data, with trial events, behavioral variables and electrode anatomical labels and MNI coordinates. The data support analysis of asymmetric reward prediction error coding in human insula and dorsomedial prefrontal cortex.",
+  "methods_description": "Intracranial SEEG was recorded in patients during a targettime task at 500 or 1000 Hz. The authors' FieldTrip preprocessing and bipolar re-referencing were retained, and the data were converted to float32 BrainVision format. Behavioral data were converted to events.tsv and electrode information to channels.tsv.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -97,5 +97,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "66b136f6f301e4b9af00ceee0370e70bb26368cb6f65d7050680518237e146c0"
+  "source_hash": "38da5732a9b6b086f2b23c075a20621cae081000b51739a97ff4bd4824a3aa95"
 }
