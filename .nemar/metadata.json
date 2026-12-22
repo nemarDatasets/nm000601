@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Intracranial and behavioral data from \"Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex\"",
-  "description": "Preprocessed stereo-EEG (SEEG) recordings and behavioral data from ten patients performing a time-targeting reward task, released as a BIDS derivative of the Zenodo deposit accompanying Hoy et al. (2023). The recordings are bipolar re-referenced FieldTrip-preprocessed continuous task data, with trial events, behavioral variables and electrode anatomical labels and MNI coordinates. The data support analysis of asymmetric reward prediction error coding in human insula and dorsomedial prefrontal cortex.",
-  "methods_description": "Intracranial SEEG was recorded in patients during a targettime task at 500 or 1000 Hz. The authors' FieldTrip preprocessing and bipolar re-referencing were retained, and the data were converted to float32 BrainVision format. Behavioral data were converted to events.tsv and electrode information to channels.tsv.",
+  "description": "Preprocessed, bipolar-referenced stereo-EEG (SEEG) recordings and behavioral data from 10 patients performing a timing-based reward task, converted to BIDS from the Zenodo release accompanying a study of asymmetric reward prediction error coding in human insula and dorsomedial prefrontal cortex. The dataset comprises about 5.65 hours of recordings sampled at 500 or 1000 Hz, with trial-wise events (trial onset, response, feedback) and electrode annotations including ROI, atlas label, and MNI positions. It is a BIDS derivative of the authors' FieldTrip-preprocessed data.",
+  "methods_description": "Continuous task SEEG recordings were preprocessed by the authors with FieldTrip and bipolar re-referenced. They were converted to float32 BrainVision format per patient, with behavior written to events.tsv and electrode information to channels.tsv. For three patients, two task runs were concatenated, so the recording is discontinuous at a run_boundary event.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -97,5 +97,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "38da5732a9b6b086f2b23c075a20621cae081000b51739a97ff4bd4824a3aa95"
+  "source_hash": "153056f46d7d264158093c82c89c1a1e544436b32676e6166bd9d3dee3147b47"
 }
