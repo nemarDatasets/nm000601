@@ -1,14 +1,18 @@
+1.0.5	2026-12-22
+  - Completed binary privacy review across all 10 retained float64 .npy arrays (verified pure NumPy v1.0 <f8 numeric payloads with zero object/pickle/string data and bit-exact float32 equivalence to the 10 BrainVision .eeg files) and documented the verified results in README.md.
+  - Scrubbed provenance date wording from code/README.md and regenerated fresh regular-Git derivatives/neuralreport/ on the current revision.
+
 1.0.4	2026-12-21
   - Aligned the dataset title with the Zenodo source record and synchronized NEMAR metadata.
   - Renamed the conversion script and helper to neutral names; scrubbed stale environment and provenance strings.
   - Documented the 10-subject preprocessed SEEG subset, retained source arrays, and directory layout.
 
-1.0.3 2026-12-02
+1.0.3	2026-12-02
   - repaired false no-licence boilerplate in README for open SPDX licence.
   - removed dangling Conversion section pointer from README At a glance.
   - Version in dataset_description.json set to 1.0.3 (was 1.0.2).
 
-1.0.2 2026-12-02
+1.0.2	2026-12-02
   - Enrichment: Name 'Reward prediction errors in human insula and dorsomedial prefrontal cortex iEEG' -> author title.
   - Enrichment: SourceDatasets DOI bare.
   - Enrichment: README citation section.
@@ -16,7 +20,7 @@
   - Enrichment: README at-a-glance.
   - Version in dataset_description.json set to 1.0.2 (was 1.0.1).
 
-1.0.1 2026-11-25
+1.0.1	2026-11-25
   - Prepare for NEMAR publication: add verified EthicsApprovals, synchronize open License where applicable, clean dataset Name, and add standard NEMAR BIDS validation workflows.
 
 Unreleased (Oct 2026, review of Julien Gadonneix's 29 Oct 2026 report)

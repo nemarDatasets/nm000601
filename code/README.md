@@ -1,6 +1,6 @@
 # Conversion code
 
-## Shipped helpers and provenance (close-out, 3 Nov 2026)
+## Shipped helpers and provenance
 
 Conversion script: `code/convert_seeg_rpe.py`.
 

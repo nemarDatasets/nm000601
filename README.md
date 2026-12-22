@@ -30,7 +30,7 @@ task runs (release `bhv.run_len`), so the run is discontinuous at the `run_bound
 - Channels: release bipolar labels; channels.tsv `description` gives the release elec ROI / gROI / atlas label / hemisphere /
   tissue. MNI positions of the bipolar channels as released (elec.chanpos, FieldTrip coordsys 'mni', mm) are in
   `sourcedata/electrodes_mni_release/` contains the files named `sub-<ID>_electrodes_mni_release.tsv` (not in electrodes.tsv, whose x, y, z are n/a).
-- `sourcedata/zenodo-10023443/<SBJ>/02_preproc/<SBJ>_preproc_data_float64.npy`: each of the 10 retained `.npy` files contains the EXACT release float64 values of `data.trial1` (samples x channels, column order in the matching `<SBJ>_preproc_channels.tsv`), checked identical to the release. These arrays will be hydrated and privacy-reviewed before publication.
+- `sourcedata/zenodo-10023443/<SBJ>/02_preproc/<SBJ>_preproc_data_float64.npy`: each of the 10 retained `.npy` files contains the EXACT release float64 values of `data.trial1` (samples x channels, column order in the matching `<SBJ>_preproc_channels.tsv`), checked identical to the release. Completed binary privacy review across all 10 hydrated `.npy` files (11,020,806,832 bytes; 1,377,600,694 elements): raw NumPy v1.0 header inspection and `allow_pickle=False` loading verified pure IEEE-754 little-endian `float64` (`<f8`) 2-D numeric arrays with zero object, string, pickle, or trailing-byte payloads, zero NaN/Inf values, and bit-exact `float32` equivalence against the corresponding BrainVision `.eeg` recordings.
 - NOT included: the release MAT files themselves. Their FieldTrip `cfg` fields (02_preproc, 04_proc) contain the original raw
   file names, which encode recording dates and times, and the authors' file-system paths; recording dates must not be stored in
   this copy. Also not included: 04_proc (authors' high-frequency activity = a feature, not a time series), the FreeSurfer
@@ -51,7 +51,7 @@ Institutional Review Boards of the University of California, Berkeley, Universit
 ## Licence and ethics status (2026-12-02)
 
 - Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).
-- Ethics approvals recorded in dataset_description.json: Institutional Review Boards of the University of California, Berkeley, University of California, Irvine, and California Institute of Technology; written informed consent (doi:10.1038/s41467-023-44248-1)..
+- Ethics approvals recorded in dataset_description.json: Institutional Review Boards of the University of California, Berkeley, University of California, Irvine, and California Institute of Technology; written informed consent (doi:10.1038/s41467-023-44248-1).
 
 ## At a glance
 
