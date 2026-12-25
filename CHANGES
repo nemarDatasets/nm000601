@@ -1,4 +1,5 @@
 1.0.5	2026-12-22
+  - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
   - Completed binary privacy review across all 10 retained float64 .npy arrays (verified pure NumPy v1.0 <f8 numeric payloads with zero object/pickle/string data and bit-exact float32 equivalence to the 10 BrainVision .eeg files) and documented the verified results in README.md.
   - Scrubbed provenance date wording from code/README.md and regenerated fresh regular-Git derivatives/neuralreport/ on the current revision.
 
