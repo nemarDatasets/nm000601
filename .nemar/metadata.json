@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Intracranial and behavioral data from \"Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex\"",
-  "description": "Preprocessed, bipolar-referenced stereoelectroencephalography (SEEG) recordings and behavioral data from 10 patients performing a reward-learning task, released as a BIDS derivative of the Zenodo deposit accompanying a study of asymmetric reward prediction error coding in human insula and dorsomedial prefrontal cortex. Recordings total about 5.65 hours at 500 or 1000 Hz. Trial-wise behavioral events and electrode annotations (ROI, atlas label, hemisphere, MNI positions) are provided.",
-  "methods_description": "Intracranial SEEG was recorded from patients during a time-estimation (targettime) reward task. The authors' FieldTrip preprocessing and bipolar re-referencing were applied, and the continuous data were converted to float32 BrainVision format. Behavioral trial, response and feedback timings are in events.tsv, and electrode labels are in channels.tsv.",
+  "description": "Preprocessed, bipolar-referenced stereo-EEG (SEEG) recordings and behavioral data from 10 patients performing a reward-learning task (targettime), converted to BIDS from the Zenodo release accompanying a study of asymmetric reward prediction error coding in human insula and dorsomedial prefrontal cortex. The dataset provides continuous task recordings (about 5.65 hours in total) with trial-level events (trial onset, response, feedback), channel descriptions with anatomical labels, and MNI electrode positions.",
+  "methods_description": "Intracranial SEEG recordings were preprocessed by the original authors with FieldTrip and bipolar re-referenced. Recordings were sampled at 500 or 1000 Hz and converted to float32 BrainVision format. Behavioral data were converted to events.tsv, and electrode metadata to channels.tsv. Participants gave written informed consent under institutional review board approval.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -35,7 +35,7 @@
   },
   "keywords": [
     {
-      "term": "SEEG"
+      "term": "stereo-EEG"
     },
     {
       "term": "intracranial EEG"
@@ -48,6 +48,11 @@
     },
     {
       "term": "dorsomedial prefrontal cortex"
+    },
+    {
+      "term": "Reward",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D012201"
     },
     {
       "term": "reinforcement learning"
@@ -94,5 +99,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "26e85a2f0b77a0d2c1a667956a02dfc0de9b789e7ded01a8aaaef007782d86da"
+  "source_hash": "c09064ea20d15780747d5548aa8051fb24b1c3a0a5318b853431926e0a8b46f6"
 }
