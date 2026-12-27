@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Intracranial and behavioral data from \"Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex\"",
-  "description": "Preprocessed, bipolar-referenced stereo-EEG (SEEG) recordings and behavioral data from 10 patients performing a reward-learning task (targettime), converted to BIDS from the Zenodo release accompanying a study of asymmetric reward prediction error coding in human insula and dorsomedial prefrontal cortex. The dataset provides continuous task recordings (about 5.65 hours in total) with trial-level events (trial onset, response, feedback), channel descriptions with anatomical labels, and MNI electrode positions.",
-  "methods_description": "Intracranial SEEG recordings were preprocessed by the original authors with FieldTrip and bipolar re-referenced. Recordings were sampled at 500 or 1000 Hz and converted to float32 BrainVision format. Behavioral data were converted to events.tsv, and electrode metadata to channels.tsv. Participants gave written informed consent under institutional review board approval.",
+  "description": "Preprocessed, bipolar-referenced stereo-EEG (SEEG) recordings and behavioral data from 10 neurosurgical patients performing a time-targeting task with reward feedback. The data accompany a study of asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex. This BIDS derivative release converts the authors' preprocessed FieldTrip data into BrainVision files with trial-level events and channel annotations.",
+  "methods_description": "Continuous task recordings were preprocessed by the authors using FieldTrip and bipolar re-referenced. They were converted to float32 BrainVision format at 500 or 1000 Hz. Trial onset, response and feedback events with behavioral fields were written to events.tsv, and electrode ROI and atlas labels were written to channels.tsv. For three participants, two task runs were concatenated.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -53,9 +53,6 @@
       "term": "Reward",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D012201"
-    },
-    {
-      "term": "reinforcement learning"
     }
   ],
   "related_identifiers": [
@@ -99,5 +96,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "c09064ea20d15780747d5548aa8051fb24b1c3a0a5318b853431926e0a8b46f6"
+  "source_hash": "10bcaadddcc0269529dad1a9168210c462b11e0eac11fef4e4a38733d6740261"
 }
