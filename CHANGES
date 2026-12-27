@@ -1,3 +1,9 @@
+1.0.6	2026-12-27
+  - Corrected the ethics statement: the paper names California Pacific Medical Center, not the California Institute of Technology.
+  - README: corrected the channel counts (60 to 114) and one broken sentence.
+  - Comments cleaned in code/convert_seeg_rpe.py.
+  - Edits of 2026-12-27 not listed before: refreshed NeuralReport and removed README references to source files that are no longer included. No recording changed.
+
 1.0.5	2026-12-22
   - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
   - Completed binary privacy review across all 10 retained float64 .npy arrays (verified pure NumPy v1.0 <f8 numeric payloads with zero object/pickle/string data and bit-exact float32 equivalence to the 10 BrainVision .eeg files) and documented the verified results in README.md.

@@ -35,8 +35,8 @@
       "Description": "data.trial{1} -> BrainVision float32 per patient; bhv -> events.tsv; elec -> channels.tsv descriptions and the upstream MNI electrode release/; release files in upstream source files. Code in code/."
     }
   ],
-  "Version": "1.0.5",
+  "Version": "1.0.6",
   "EthicsApprovals": [
-    "Institutional Review Boards of the University of California, Berkeley, University of California, Irvine, and California Institute of Technology; written informed consent (doi:10.1038/s41467-023-44248-1)."
+    "Committees on Human Research of the University of California, Berkeley, the University of California, Irvine, and California Pacific Medical Center; informed consent (doi:10.1038/s41467-023-44248-1)."
   ]
 }

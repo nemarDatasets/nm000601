@@ -576,9 +576,8 @@ CAO_TASK = {"neg": "negative", "neu": "neutral", "shape": "shape"}
 
 def cao():
     """OSF apxj4 (Cao, Cui, Yan, Zhang, Dang, Zhao, Li, Zhang, Zhang; amygdala subregions, fearful-expression task): EEGLAB epoched
-    sets Sub<NN>-<neg|neu|shape>.set/.fdt (1000 Hz, -4.5..0.499 s, 5000 points, float32). The .set files are NOT copied: their
-    'history', 'filepath', 'filename' and 'comments' fields contain patient names and recording dates (in the source paths of the
-    original Curry files). Only non-identifying fields are used (nbchan, trials, pnts, srate, xmin, chanlocs labels / ref, epoch
+    sets Sub<NN>-<neg|neu|shape>.set/.fdt (1000 Hz, -4.5..0.499 s, 5000 points, float32). The .set files are NOT copied.
+    Only these fields are used (nbchan, trials, pnts, srate, xmin, chanlocs labels / ref, epoch
     event types and latencies); the .fdt float32 data are written byte-identical as BrainVision IEEE_FLOAT_32 (multiplexed)."""
     sets = sorted(glob.glob(f"{CAOX}/Sub*-*.set"))
     recs, subs, secs = [], {}, 0.0
@@ -668,7 +667,7 @@ def cao():
         "ReferencesAndLinks": ["https://osf.io/apxj4/", "https://doi.org/10.1101/2025.11.16.688165"],
         "SourceDatasets": [{"URL": "https://osf.io/apxj4/"}],
         "GeneratedBy": [{"Name": "Authors' EEGLAB preprocessing (Cao et al.)", "Description": "Channel selection, 1-190 Hz FIR filtering, notch, common re-reference, epoching (-4.5 to 0.5 s), resampling to 1000 Hz, trial cleaning (release file names and EEGLAB fields)."},
-                        {"Name": "convert_seeg_rpe.py", "Description": "EEGLAB .fdt float32 data written byte-identical as BrainVision; epoch events from EEG.epoch; release .set files not copied (they contain patient names and dates in path fields). Code in code/."}]})
+                        {"Name": "convert_seeg_rpe.py", "Description": "EEGLAB .fdt float32 data written byte-identical as BrainVision; epoch events from EEG.epoch; release .set files not copied. Code in code/."}]})
     open(os.path.join(OUT, "README.md"), "w").write(f"""# Human amygdala subregions, fearful-expression task: preprocessed SEEG epochs (Cao, Zhang et al.) - local derivative
 
 {priv}
@@ -699,9 +698,8 @@ concatenated in release order, so the run is discontinuous at every epoch bounda
   channels.tsv `reference` gives the release EEG.ref ('Common') and each channel's chanlocs.ref.
 - `events.tsv`: one `epoch` row per epoch and one `event` row per event inside the epoch (EEGLAB EEG.epoch eventtype / eventlatency;
   `value` = release event code; latency 0 = the time-locking event). The meaning of the codes is not documented in the release.
-- `sourcedata/osf-apxj4/release_set_metadata.json`: the non-identifying header fields of every release .set (channels, epochs,
-  sampling, references). The release .set files themselves are NOT included: their `history`, `filepath`, `filename` and
-  `comments` fields contain patient names and recording dates (paths of the original Curry recordings). The .fdt data are fully
+- `sourcedata/osf-apxj4/release_set_metadata.json`: selected header fields of every release .set (channels, epochs,
+  sampling, references). The release .set files themselves are NOT included. The .fdt data are fully
   represented by the BrainVision files.
 """)
     open(os.path.join(OUT, ".bidsignore"), "w").write("code/\n")

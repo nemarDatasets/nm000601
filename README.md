@@ -22,7 +22,7 @@ task runs (release `bhv.run_len`), so the run is discontinuous at the `run_bound
 ## Contents
 - 10 subjects (`sub-CP24`, `sub-IR57`, `sub-IR66`, `sub-IR67`, `sub-IR68`, `sub-IR74`, `sub-IR84`, `sub-IR85`, `sub-IR87`, `sub-IR94`), 0 sessions, 5.6525 h of recording in total, sampling rates as released
   (data.fsample; 500 or 1000 Hz).
-- The 10 BrainVision SEEG recordings have channel counts ranging from 60 to 108 across subjects in the BIDS sidecar metadata (unique counts reported: 60, 65, 66, 73, 80, 84, 86, 108). The recordings are 500 Hz or 1000 Hz and total 5.6525 h.
+- The 10 BrainVision SEEG recordings have between 60 and 114 channels, a different number for each subject (60, 65, 66, 73, 80, 84, 86, 108, 112 and 114). The recordings are 500 Hz or 1000 Hz and total 5.6525 h.
 - Values: float32 BrainVision = float32 cast of the release float64 values (max relative difference 5.96e-08). The release states no unit (`n/a`); value magnitudes differ between
   patients (code/conversion_report.json lists value_absmax per patient), so do not assume one unit for all.
 - `events.tsv`: per trial `trial_onset`, `response` and `feedback` rows at the release sample indices `bhv.trl_onset`,
@@ -33,8 +33,7 @@ task runs (release `bhv.run_len`), so the run is discontinuous at the `run_bound
 - NOT included: the release MAT files themselves. Their FieldTrip `cfg` fields (02_preproc, 04_proc) contain the original raw
   file names, which encode recording dates and times, and the authors' file-system paths; recording dates must not be stored in
   this copy. Also not included: 04_proc (authors' high-frequency activity = a feature, not a time series), the FreeSurfer
-  colin27 template, the figure archive and the figure source-data spreadsheet. Behaviour (03_events bhv) is fully in events.tsv
-  the Zenodo record.
+  colin27 template, the figure archive and the figure source-data spreadsheet. Behaviour (03_events bhv) is fully in events.tsv.
 
 ## Review notes (Julien Gadonneix report, Oct 2026)
 
@@ -44,12 +43,12 @@ task runs (release `bhv.run_len`), so the run is discontinuous at the `run_bound
 
 ## Ethics
 
-Institutional Review Boards of the University of California, Berkeley, University of California, Irvine, and California Institute of Technology; written informed consent (doi:10.1038/s41467-023-44248-1).
+Committees on Human Research of the University of California, Berkeley, the University of California, Irvine, and California Pacific Medical Center; informed consent (doi:10.1038/s41467-023-44248-1).
 
 ## Licence and ethics status (2026-12-02)
 
 - Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).
-- Ethics approvals recorded in dataset_description.json: Institutional Review Boards of the University of California, Berkeley, University of California, Irvine, and California Institute of Technology; written informed consent (doi:10.1038/s41467-023-44248-1).
+- Ethics approvals recorded in dataset_description.json: Committees on Human Research of the University of California, Berkeley, the University of California, Irvine, and California Pacific Medical Center; informed consent (doi:10.1038/s41467-023-44248-1).
 
 ## At a glance
 
