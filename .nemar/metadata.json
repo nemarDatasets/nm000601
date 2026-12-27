@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Intracranial and behavioral data from \"Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex\"",
-  "description": "Preprocessed, bipolar-referenced stereo-EEG (SEEG) recordings and behavioral data from 10 neurosurgical patients performing a time-targeting task with reward feedback. The data accompany a study of asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex. This BIDS derivative release converts the authors' preprocessed FieldTrip data into BrainVision files with trial-level events and channel annotations.",
-  "methods_description": "Continuous task recordings were preprocessed by the authors using FieldTrip and bipolar re-referenced. They were converted to float32 BrainVision format at 500 or 1000 Hz. Trial onset, response and feedback events with behavioral fields were written to events.tsv, and electrode ROI and atlas labels were written to channels.tsv. For three participants, two task runs were concatenated.",
+  "description": "Preprocessed stereo-EEG (SEEG) recordings and trial-level behavioral data from 10 patients performing a time-targeting reward task, originally released with a study of reward prediction error coding in human insula and dorsomedial prefrontal cortex. Recordings are bipolar re-referenced FieldTrip-preprocessed continuous data, converted to BIDS with BrainVision files, events.tsv for trial, response and feedback events, and channel descriptions of anatomical labels. This is a NEMAR BIDS derivative of the authors' Zenodo release.",
+  "methods_description": "Intracranial SEEG was recorded from 10 patients (500 or 1000 Hz, 60-114 bipolar channels each) during a targettime task. The authors' preprocessed, bipolar re-referenced FieldTrip data (release 02_preproc) were converted to float32 BrainVision format, and behavioral data were converted to events.tsv with trial, response and feedback onsets. For three patients, two task runs were concatenated, producing a run_boundary event.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -96,5 +96,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "10bcaadddcc0269529dad1a9168210c462b11e0eac11fef4e4a38733d6740261"
+  "source_hash": "4843fd734c00c5185ca9a8dc95d42572ce2cebcd1319c1c717013ff9bcf86f7f"
 }
