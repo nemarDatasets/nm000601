@@ -32,7 +32,7 @@
     },
     {
       "Name": "convert_seeg_rpe.py",
-      "Description": "data.trial{1} -> BrainVision float32 per patient; bhv -> events.tsv; elec -> channels.tsv descriptions and sourcedata/electrodes_mni_release/; release files in sourcedata/. Code in code/."
+      "Description": "data.trial{1} -> BrainVision float32 per patient; bhv -> events.tsv; elec -> channels.tsv descriptions and the upstream MNI electrode release/; release files in upstream source files. Code in code/."
     }
   ],
   "Version": "1.0.5",
