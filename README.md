@@ -1,3 +1,5 @@
+[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000601-blue)](https://doi.org/10.82901/nemar.nm000601)
+
 # Intracranial and behavioral data from "Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex"
 
 The original source files (upstream source files) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about upstream source files describe earlier versions.
