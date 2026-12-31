@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Intracranial and behavioral data from \"Asymmetric coding of reward prediction errors in human insula and dorsomedial prefrontal cortex\"",
-  "description": "Preprocessed stereo-EEG (SEEG) recordings and trial-level behavioral data from 10 patients performing a time-targeting reward task, originally released with a study of reward prediction error coding in human insula and dorsomedial prefrontal cortex. Recordings are bipolar re-referenced FieldTrip-preprocessed continuous data, converted to BIDS with BrainVision files, events.tsv for trial, response and feedback events, and channel descriptions of anatomical labels. This is a NEMAR BIDS derivative of the authors' Zenodo release.",
-  "methods_description": "Intracranial SEEG was recorded from 10 patients (500 or 1000 Hz, 60-114 bipolar channels each) during a targettime task. The authors' preprocessed, bipolar re-referenced FieldTrip data (release 02_preproc) were converted to float32 BrainVision format, and behavioral data were converted to events.tsv with trial, response and feedback onsets. For three patients, two task runs were concatenated, producing a run_boundary event.",
+  "description": "Preprocessed, bipolar-referenced stereo-EEG (SEEG) recordings and behavioral data from 10 epilepsy patients performing a time-estimation reward task. The data were collected to study asymmetric coding of reward prediction errors in the human insula and dorsomedial prefrontal cortex. This BIDS derivative release converts the authors' FieldTrip-preprocessed continuous recordings, with trial events and electrode annotations, from the original Zenodo deposit.",
+  "methods_description": "Intracranial SEEG was recorded at 500 or 1000 Hz from 10 patients, with 60 to 114 bipolar channels per subject. The authors' FieldTrip preprocessing and bipolar re-referencing were applied. Recordings were converted to BrainVision float32 format, and trial, response and feedback events were taken from the behavioral data into events.tsv.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -83,7 +83,7 @@
     "ieeg"
   ],
   "sizes": [
-    "5.13 GB (21 files)"
+    "5.13 GB (11 files)"
   ],
   "formats": [
     ".eeg",
@@ -96,5 +96,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "4843fd734c00c5185ca9a8dc95d42572ce2cebcd1319c1c717013ff9bcf86f7f"
+  "source_hash": "35545587702b383beddd905632f1afd1ad21f16fb2d26ed6b1d6aae90426a78d"
 }
